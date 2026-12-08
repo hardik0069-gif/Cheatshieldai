@@ -40,3 +40,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+
+/tsconfig.json
+/postcss.config.mjs
+/package.json
+/package-lock.json
+/next.config.ts
+/middleware.ts
+/make-history.sh
+/eslint.config.mjs
+/.gitignore
+.env.local.example
