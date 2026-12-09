@@ -31,3 +31,17 @@ export const loginBody = z.object({
   candidateLabel,
   pin: pinSchema,
 })
+
+// What the browser reports about the candidate's device. Self-reported: treat as a hint only.
+export const baselineMeta = z.object({
+  cameraLabel: z.string().max(200).default(''),
+  width: z.number().int().min(0).max(10000).default(0),
+  height: z.number().int().min(0).max(10000).default(0),
+  frameRate: z.number().min(0).max(1000).default(0),
+  micStatus: z.enum(['pass', 'silent', 'fail']).default('fail'),
+  screens: z.enum(['single', 'multiple', 'unknown']).default('unknown'),
+  virtualCameraHint: z.boolean().default(false),
+  userAgent: z.string().max(300).default(''),
+  quality: z.object({ brightness: z.number(), sharpness: z.number() }).optional(),
+})
+export type BaselineMeta = z.infer<typeof baselineMeta>
