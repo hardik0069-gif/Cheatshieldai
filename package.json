@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --conditions react-server tests/pin.test.mts",
+    "test": "tsx --conditions react-server tests/all.test.mts",
     "doctor": "node scripts/doctor.mjs"
   },
   "dependencies": {

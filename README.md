@@ -2,7 +2,7 @@
 
 Zero-cost AI proctoring for remote exams. Next.js 15 + Supabase free tier + client-side AI.
 
-**Status:** Phase 1 (database) and Phase 2 (batch PINs, candidate login) are done. See `docs/tasks.md` for the 10-phase plan.
+**Status:** Phases 1-3 are done: database, batch PINs and candidate login, onboarding (privacy notice, device check, baseline photo). See `docs/tasks.md` for the 10-phase plan.
 
 ## Quick start
 
@@ -31,6 +31,7 @@ Restart `npm run dev` after every change to `.env.local`.
 Run in the Supabase SQL Editor, in order:
 1. `supabase/migrations/001_phase1_schema.sql`
 2. `supabase/migrations/002_phase2_auth.sql`
+3. `supabase/migrations/003_phase3_baseline.sql`
 
 Then: Authentication -> enable **Anonymous sign-ins**.
 
@@ -48,8 +49,12 @@ insert into public.exams (title, recruiter_id, status) values ('Demo', '<user-uu
 |---|---|
 | `npm run doctor` | checks Node, packages, folders, `.env.local` |
 | `npm run typecheck` | TypeScript check |
-| `npm test` | PIN and validation tests |
+| `npm test` | PIN, validation, JPEG and photo-quality tests |
 | `npm run build` | production build |
+
+## Camera and microphone
+
+Browsers only allow the camera on **HTTPS or `http://localhost`**. Testing from another computer on your network over plain `http://192.168...` will fail the device check. Use Vercel's HTTPS URL.
 
 ## Rules
 

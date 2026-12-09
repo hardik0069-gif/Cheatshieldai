@@ -33,7 +33,7 @@ else {
 if (existsSync('src/app') && existsSync('app')) bad('Both src/app and app exist. Next only reads one.', 'keep one; move the files into it and fix the "@/*" path in tsconfig.json')
 else if (existsSync('src/app')) bad('Project uses src/. These files expect the root folder.', 'move lib/, middleware.ts, app/* into src/ and set "@/*": ["./src/*"] in tsconfig.json')
 else ok('Uses root app/ folder')
-for (const f of ['middleware.ts', 'lib/env.ts', 'lib/pin.ts', 'lib/validation.ts', 'lib/rate-limit.ts', 'lib/supabase/admin.ts', 'lib/supabase/server.ts', 'lib/supabase/browser.ts', 'lib/supabase/middleware.ts', 'app/api/candidate/login/route.ts', 'app/api/credentials/batch/route.ts', 'app/login/page.tsx', 'app/staff/login/page.tsx', 'app/staff/credentials/page.tsx', 'app/exam/[id]/page.tsx']) {
+for (const f of ['middleware.ts', 'lib/env.ts', 'lib/pin.ts', 'lib/validation.ts', 'lib/rate-limit.ts', 'lib/supabase/admin.ts', 'lib/supabase/server.ts', 'lib/supabase/browser.ts', 'lib/supabase/middleware.ts', 'app/api/candidate/login/route.ts', 'app/api/credentials/batch/route.ts', 'app/login/page.tsx', 'app/staff/login/page.tsx', 'app/staff/credentials/page.tsx', 'app/exam/[id]/page.tsx', 'app/api/candidate/baseline/route.ts', 'app/api/health/route.ts', 'components/onboarding/Onboarding.tsx', 'lib/media/device-checks.ts', 'supabase/migrations/003_phase3_baseline.sql']) {
   if (!existsSync(f)) bad(`missing file ${f}`)
 }
 const ts = readJson('tsconfig.json')
